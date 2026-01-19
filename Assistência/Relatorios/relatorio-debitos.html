@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Relatório de Clientes com Débitos</title>
+  <link rel="stylesheet" href="relatorio-debitos.css">
+</head>
+<body>
+  <h1>Relatório de Clientes com Débitos</h1>
+   <nav>
+      <a href="../caixa.html">← Voltar ao Caixa</a>
+    </nav>
+
+  <div class="acoes">
+    <button id="btnAtualizar">Atualizar</button>
+    <button id="btnExportar">Exportar CSV</button>
+    <button id="btnImprimir">Imprimir</button>
+  </div>
+
+  <p id="mensagemVazia">Nenhum cliente com débito encontrado.</p>
+
+  <table id="tabelaDebitos">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Cliente</th>
+        <th>Contato</th>
+        <th>Endereço</th>
+        <th>Aparelho</th>
+        <th>Descrição</th>
+        <th>Valor Total</th>
+        <th>Entrada</th>
+        <th>Débito</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="resumo">
+    Total em Débitos: <span id="totalDebitos">R$ 0,00</span>
+  </div>
+
+  <script src="relatorio-debitos.js"></script>
+</body>
+</html>

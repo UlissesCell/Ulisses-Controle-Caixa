@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Relatório de Caixa</title>
+  <link rel="stylesheet" href="relatorio.css">
+</head>
+<body>
+  <h1 class="titulo-sistema">Relatório de Caixa</h1>
+  <!-- Filtro por período -->
+  <div class="resumo">
+  <div>Entradas: <span id="totalEntradas">R$ 0,00</span></div>
+  <div>Saídas: <span id="totalSaidas">R$ 0,00</span></div>
+  <div>Saldo: <span id="saldo">R$ 0,00</span></div>
+  <div>Total a Receber: <span id="totalAReceber">R$ 0,00</span></div> <!-- Novo campo -->
+</div>
+
+  <form id="filtroForm" class="form-grid">
+    <div>
+      <label for="dataInicio">Data Início:</label>
+      <input type="date" id="dataInicio" required>
+    </div>
+
+    <div>
+      <label for="dataFim">Data Fim:</label>
+      <input type="date" id="dataFim" required>
+    </div>
+
+    <button type="submit" class="btn-add">Gerar Relatório</button>
+  </form>
+
+  
+
+  <!-- Tabela do relatório -->
+  <table id="tabelaRelatorio">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Fornecedor</th>
+        <th>Nome</th>
+        <th>Aparelho</th>
+        <th>Descrição</th>
+        <th>Preço</th>
+        <th>Mão de Obra</th>
+        <th>Total</th>
+        <th>Entrada</th>
+        <th>Restante</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="relatorio.js"></script>
+</body>
+</html>

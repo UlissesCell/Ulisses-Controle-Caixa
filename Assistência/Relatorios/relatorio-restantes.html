@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Relatório de Restantes em Aberto</title>
+  <link rel="stylesheet" href="relatorio-restantes.css" />
+</head>
+<body>
+  <header>
+    <h1>Relatório de Restantes em Aberto</h1>
+    <nav>
+      <a href="../caixa.html">← Voltar ao Caixa</a>
+    </nav>
+  </header>
+
+  <section class="acoes">
+    <button id="btnExportar">Exportar CSV</button>
+    <button id="btnImprimir">Imprimir</button>
+  </section>
+
+  <section class="resumo">
+    <div class="card">
+      <span>Total em Aberto</span>
+      <strong id="totalAberto">R$ 0,00</strong>
+    </div>
+    <div class="card">
+      <span>Qtd. Clientes com Pendência</span>
+      <strong id="qtdPendentes">0</strong>
+    </div>
+  </section>
+
+  <section class="tabela">
+    <table id="tabelaRestantes">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Cliente</th>
+          <th>Contato</th>
+          <th>Aparelho</th>
+          <th>Serviço</th>
+          <th>Valor Total</th>
+          <th>Entrada</th>
+          <th>Restante</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="mensagemVazia" class="vazia" hidden>Nenhum cliente com pendência.</p>
+  </section>
+
+  <script src="relatorio-restantes.js"></script>
+</body>
+</html>

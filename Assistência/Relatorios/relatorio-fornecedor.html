@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Relatório por Fornecedor</title>
+  <link rel="stylesheet" href="relatorio-fornecedor.css" />
+</head>
+<body>
+  <header>
+    <h1>Relatório por Fornecedor</h1>
+    <nav>
+      <a href="../caixa.html">← Voltar ao Caixa</a>
+    </nav>
+  </header>
+
+  <section class="filtros">
+    <label for="fornecedorSelect">Selecione o Fornecedor:</label>
+    <select id="fornecedorSelect"></select>
+    <button id="btnExportar">Exportar CSV</button>
+    <button id="btnImprimir">Imprimir</button>
+  </section>
+
+  <section class="resumo">
+    <div class="card">
+      <span>Total de Compras</span>
+      <strong id="qtdCompras">0</strong>
+    </div>
+    <div class="card">
+      <span>Total Gasto</span>
+      <strong id="totalGasto">R$ 0,00</strong>
+    </div>
+  </section>
+
+  <section class="tabela">
+    <table id="tabelaFornecedor">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Peça/Serviço</th>
+          <th>Cliente</th>
+          <th>Valor Peça</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="mensagemVazia" class="vazia" hidden>Nenhum registro encontrado para este fornecedor.</p>
+  </section>
+
+  <script src="relatorio-fornecedor.js"></script>
+</body>
+</html>

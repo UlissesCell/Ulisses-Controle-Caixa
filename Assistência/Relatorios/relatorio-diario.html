@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Relatório Diário</title>
+  <link rel="stylesheet" href="relatorio-diario.css" />
+</head>
+<body>
+  <header>
+    <h1>Relatório Diário (Fechamento de Caixa)</h1>
+    <nav>
+      <a href="../caixa.html">← Voltar ao Caixa</a>
+    </nav>
+  </header>
+
+  <section class="filtros">
+    <form id="filtroForm">
+      <label>
+        Data do Relatório:
+        <input type="date" id="dataDia" required />
+      </label>
+      <button type="submit">Gerar</button>
+      <button type="button" id="btnHoje" title="Usar data de hoje">Hoje</button>
+      <button type="button" id="btnLimpar">Limpar</button>
+    </form>
+    <div class="acoes">
+      <button id="btnExportar">Exportar CSV</button>
+      <button id="btnImprimir">Imprimir</button>
+    </div>
+  </section>
+
+  <section class="resumo">
+    <div class="card">
+      <span>Total de Entradas</span>
+      <strong id="totalEntradas">R$ 0,00</strong>
+    </div>
+    <div class="card">
+      <span>Total de Saídas (Peças)</span>
+      <strong id="totalSaidas">R$ 0,00</strong>
+    </div>
+    <div class="card">
+      <span>Saldo do Dia</span>
+      <strong id="saldo">R$ 0,00</strong>
+    </div>
+    <div class="card">
+      <span>Qtd. Registros</span>
+      <strong id="qtdRegistros">0</strong>
+    </div>
+  </section>
+
+  <section class="tabela">
+    <table id="tabelaRelatorio">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Fornecedor</th>
+          <th>Cliente</th>
+          <th>Aparelho</th>
+          <th>Serviço</th>
+          <th>Preço Peça</th>
+          <th>Mão de Obra</th>
+          <th>Valor Total</th>
+          <th>Entrada</th>
+          <th>Restante</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="mensagemVazia" class="vazia" hidden>Nenhum lançamento para a data selecionada.</p>
+  </section>
+
+  <script src="relatorio-diario.js"></script>
+</body>
+</html>

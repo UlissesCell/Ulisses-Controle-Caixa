@@ -1,0 +1,123 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                    🌐 COLOCAR ONLINE - RESUMO EXECUTIVO                  ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 🎯 O QUE FAZER?                                                          │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Você quer que sua aplicação local seja acessível de qualquer lugar com um link.
+Sua stack: Node.js + Express + MySQL
+
+Solução: RAILWAY.APP (Recomendado - mais fácil!)
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ⚡ CAMINHO MAIS RÁPIDO (5 MINUTOS)                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+
+1️⃣  Instale Git em seu computador
+    → https://git-scm.com/download/win
+
+2️⃣  Crie conta no GitHub
+    → https://github.com (Grátis!)
+
+3️⃣  No seu projeto, abra terminal e execute:
+    
+    git init
+    git add .
+    git commit -m "Deploy para Railway"
+    git remote add origin https://github.com/SEU-USUARIO/controle-caixa.git
+    git branch -M main
+    git push -u origin main
+
+4️⃣  Crie conta no Railway
+    → https://railway.app (Grátis! $5/mês em crédito)
+
+5️⃣  No Railway:
+    - Clique "Start a New Project"
+    - "Deploy from GitHub repo"
+    - Selecione seu repositório
+    - Aguarde (~2 minutos)
+    - PRONTO! Seu link estará pronto:
+      
+      https://seu-projeto-production.up.railway.app
+
+6️⃣  Compartilhe o link!
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 📊 COMPARAÇÃO DE PLATAFORMAS                                             │
+└─────────────────────────────────────────────────────────────────────────┘
+
+┏━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Plataforma    ┃ Gratuito  ┃ Node.js  ┃ MySQL    ┃ Facilidade  ┃
+┣━━━━━━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━╋━━━━━━━━━━━╋━━━━━━━━━━━━┫
+┃ 🥇 Railway    ┃ $5/mês    ┃ ✓ Sim   ┃ ✓ Sim   ┃ ⭐⭐⭐⭐⭐  ┃
+┃ 🥈 Render     ┃ Limitado  ┃ ✓ Sim   ┃ ⚠️ Pago  ┃ ⭐⭐⭐⭐    ┃
+┃ 🥉 Heroku     ┃ ❌ Não    ┃ ✓ Sim   ┃ ⚠️ Pago  ┃ ⭐⭐⭐⭐    ┃
+┃ VPS (Digital) ┃ $4-6/mês  ┃ ✓ Sim   ┃ ✓ Sim   ┃ ⭐⭐        ┃
+┗━━━━━━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━┻━━━━━━━━━━━┻━━━━━━━━━━━━┛
+
+👉 RECOMENDAÇÃO: Railway é perfeito para você!
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ❓ PERGUNTAS FREQUENTES                                                  │
+└─────────────────────────────────────────────────────────────────────────┘
+
+P: Precisa pagar?
+R: Não. Railway oferece $5/mês em crédito gratuito para sempre!
+
+P: Como as pessoas acessam?
+R: Você compartilha o link. Ex: https://seu-projeto-production.up.railway.app
+
+P: Precisa estar rodando meu computador?
+R: Não! A aplicação roda nos servidores da Railway 24/7
+
+P: Meus dados ficam seguros?
+R: Sim! HTTPS automático, dados criptografados em trânsito
+
+P: Como atualizar a aplicação?
+R: Git push automático. Railway redeploy em segundos.
+
+P: Quanto tempo leva?
+R: ~5-15 minutos de configuração. Deploy automático a cada git push.
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 📝 PRÓXIMOS PASSOS                                                       │
+└─────────────────────────────────────────────────────────────────────────┘
+
+✅ Preparação (já feita):
+   ✓ Database.js usa variáveis de ambiente
+   ✓ Server.js com CORS configurado
+   ✓ .env.example criado
+
+📌 Agora você precisa:
+   1. Instalar Git
+   2. Criar conta GitHub & Railway
+   3. Executar comandos git
+   4. Configurar banco de dados no Railway
+
+📖 Para guia detalhado:
+   Abra: GUIA_DEPLOY_ONLINE.md
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 🔗 LINKS ÚTEIS                                                           │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Git:           https://git-scm.com/download/win
+GitHub:        https://github.com
+Railway:       https://railway.app
+Documentação:  https://docs.railway.app
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 💡 DICA FINAL                                                            │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Não é complicado! Railway automatiza quase tudo.
+Você só precisa:
+  1. Colocar código no GitHub ✓
+  2. Conectar Railway ao GitHub ✓
+  3. Pronto! ✓
+
+O resto Railway faz por você! 🚀
+
+═══════════════════════════════════════════════════════════════════════════

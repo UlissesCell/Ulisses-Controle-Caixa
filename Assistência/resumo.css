@@ -1,0 +1,141 @@
+/* Estilo geral */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+h1.titulo-sistema {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+h2 {
+  margin-top: 30px;
+  color: #34495e;
+  border-left: 5px solid #3498db;
+  padding-left: 10px;
+}
+
+/* Resumo do caixa */
+.resumo {
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-size: 1.1em;
+}
+
+.resumo div {
+  font-weight: 500;
+}
+
+.resumo b {
+  color: #27ae60;
+}
+
+/* Formulário */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.form-grid label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-grid input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccd;
+  border-radius: 6px;
+  transition: border 0.3s;
+}
+
+.form-grid input:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+.btn-add {
+  grid-column: 1 / -1;
+  padding: 10px 15px;
+  background: #3498db;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-add:hover {
+  background: #2980b9;
+}
+
+/* Tabela */
+#tabelaDespesas {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+#tabelaDespesas th,
+#tabelaDespesas td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+#tabelaDespesas th {
+  background: #3498db;
+  color: white;
+}
+
+#tabelaDespesas tr:hover {
+  background: #f1f7ff;
+}
+
+/* Botões de ação */
+.btn-edit, .btn-delete {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.btn-edit {
+  background: #f39c12;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #d68910;
+}
+
+.btn-delete {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
+}

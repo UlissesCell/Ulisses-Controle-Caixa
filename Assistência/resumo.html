@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Resumo do Caixa</title>
+  <link rel="stylesheet" href="resumo.css">
+</head>
+<body>
+  <h1 class="titulo-sistema">Resumo do Caixa</h1>
+  <nav>
+    <a href="caixa.html">← Voltar ao Caixa</a>
+  </nav>
+
+  <!-- Resumo Geral -->
+  <div class="resumo">
+    <div>Entradas: <span id="somaEntradas">R$ 0,00</span></div>
+    <div>Saídas: <span id="somaSaidas">R$ 0,00</span></div>
+    <div>Outras Despesas: <span id="somaDespesas">R$ 0,00</span></div>
+    <div><b>Saldo Geral: <span id="saldoGeral">R$ 0,00</span></b></div>
+  </div>
+
+  <!-- Formulário de Outras Despesas -->
+  <h2>Registrar Outras Despesas</h2>
+  <form id="despesaForm" class="form-grid">
+    <input type="hidden" id="editDespesaIndex">
+
+    <div>
+      <label>Data:</label>
+      <input type="date" id="dataDespesa" required>
+    </div>
+
+    <div>
+      <label>Descrição:</label>
+      <input type="text" id="descricaoDespesa" required>
+    </div>
+
+    <div>
+      <label>Fornecedor:</label>
+      <input type="text" id="fornecedorDespesa">
+    </div>
+
+    <div>
+      <label>Valor (R$):</label>
+      <input type="number" id="valorDespesa" step="0.01" required>
+    </div>
+
+    <button type="submit" class="btn-add">Salvar</button>
+  </form>
+
+  <!-- Tabela de Despesas -->
+  <h2>Lista de Outras Despesas</h2>
+  <table id="tabelaDespesas">
+    <thead>
+      <tr>
+        <th>Data</th>
+        <th>Descrição</th>
+        <th>Fornecedor</th>
+        <th>Valor</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="resumo.js"></script>
+</body>
+</html>

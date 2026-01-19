@@ -1,0 +1,44 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+h1 {
+  margin-bottom: 15px;
+}
+
+.acoes {
+  margin-bottom: 15px;
+}
+
+button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  text-align: left;
+}
+
+th {
+  background: #f2f2f2;
+}
+
+.resumo {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+#mensagemVazia {
+  color: #a00;
+  font-weight: bold;
+}

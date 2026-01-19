@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Relatório por Cliente</title>
+  <link rel="stylesheet" href="relatorio-cliente.css" />
+</head>
+<body>
+  <header>
+    <h1>Relatório por Cliente</h1>
+    <nav>
+      <a href="../caixa.html">← Voltar ao Caixa</a>
+    </nav>
+  </header>
+
+  <section class="filtros">
+    <label for="clienteSelect">Selecione o Cliente:</label>
+    <select id="clienteSelect"></select>
+    <button id="btnExportar">Exportar CSV</button>
+    <button id="btnImprimir">Imprimir</button>
+  </section>
+
+  <section class="resumo">
+    <div class="card">
+      <span>Total de Serviços</span>
+      <strong id="qtdServicos">0</strong>
+    </div>
+    <div class="card">
+      <span>Total Pago</span>
+      <strong id="totalPago">R$ 0,00</strong>
+    </div>
+    <div class="card">
+      <span>Total Restante</span>
+      <strong id="totalRestante">R$ 0,00</strong>
+    </div>
+  </section>
+
+  <section class="tabela">
+    <table id="tabelaCliente">
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Aparelho</th>
+          <th>Serviço</th>
+          <th>Valor Total</th>
+          <th>Entrada</th>
+          <th>Restante</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="mensagemVazia" class="vazia" hidden>Nenhum serviço encontrado para este cliente.</p>
+  </section>
+
+  <script src="relatorio-cliente.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste Debug - Relatório Diário</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    .console { border: 1px solid #ccc; padding: 10px; height: 400px; overflow-y: auto; background: #f5f5f5; }
+    .log { margin: 5px 0; font-size: 12px; }
+    .error { color: red; }
+    .success { color: green; }
+    button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Debug - Relatório Diário</h1>
+  
+  <button onclick="testarAPI()">1. Testar API</button>
+  <button onclick="testarLancamentos()">2. Listar Lançamentos</button>
+  <button onclick="testarResumo()">3. Testar Resumo</button>
+  <button onclick="limparConsole()">Limpar Console</button>
+  
+  <div id="console" class="console"></div>
+
+  <script>
+    const API_URL = 'http://localhost:3000/api';
+    const consoleEl = document.getElementById('console');
+
+    function log(msg, type = 'info') {
+      const div = document.createElement('div');
+      div.className = 'log ' + (type === 'error' ? 'error' : type === 'success' ? 'success' : '');
+      div.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg;
+      consoleEl.appendChild(div);
+      consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    function limparConsole() {
+      consoleEl.innerHTML = '';
+    }
+
+    async function testarAPI() {
+      log('Testando conexão com a API...', 'info');
+      try {
+        const response = await fetch('http://localhost:3000/api/health', {
+          method: 'GET',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        
+        if (!response.ok) {
+          log(`Erro: ${response.status} ${response.statusText}`, 'error');
+          return;
+        }
+        
+        const data = await response.json();
+        log('✓ API respondendo: ' + JSON.stringify(data), 'success');
+      } catch (error) {
+        log('✗ Erro ao conectar: ' + error.message, 'error');
+        log('  Verifique se o servidor está rodando: npm start', 'error');
+      }
+    }
+
+    async function testarLancamentos() {
+      log('Buscando lançamentos...', 'info');
+      try {
+        const response = await fetch('http://localhost:3000/api/lancamentos', {
+          method: 'GET',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        
+        if (!response.ok) {
+          log(`Erro: ${response.status} ${response.statusText}`, 'error');
+          return;
+        }
+        
+        const data = await response.json();
+        log(`✓ Total de lançamentos: ${data.length}`, 'success');
+        
+        if (data.length > 0) {
+          log('Últimos 3 registros:', 'info');
+          data.slice(0, 3).forEach((item, idx) => {
+            log(`  [${idx + 1}] ${item.data} - ${item.nome || 'S/N'} - R$ ${item.entrada}`, 'success');
+          });
+        } else {
+          log('⚠ Nenhum lançamento encontrado no banco de dados!', 'error');
+          log('  Dica: Adicione registros via caixa.html primeiro', 'error');
+        }
+      } catch (error) {
+        log('✗ Erro ao buscar: ' + error.message, 'error');
+      }
+    }
+
+    async function testarResumo() {
+      log('Testando resumo...', 'info');
+      try {
+        const response = await fetch('http://localhost:3000/api/lancamentos', {
+          method: 'GET',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        
+        if (!response.ok) {
+          log(`Erro: ${response.status} ${response.statusText}`, 'error');
+          return;
+        }
+        
+        const lancamentos = await response.json();
+        
+        let entradas = 0, saidas = 0;
+        lancamentos.forEach(l => {
+          entradas += parseFloat(l.entrada) || 0;
+          saidas += parseFloat(l.mao_obra) || 0;
+        });
+        
+        const saldo = entradas - saidas;
+        log(`✓ Resumo Geral:`, 'success');
+        log(`  Entradas: R$ ${entradas.toFixed(2)}`, 'success');
+        log(`  Saídas (Mão de Obra): R$ ${saidas.toFixed(2)}`, 'success');
+        log(`  Saldo: R$ ${saldo.toFixed(2)}`, 'success');
+      } catch (error) {
+        log('✗ Erro: ' + error.message, 'error');
+      }
+    }
+
+    // Testar ao carregar
+    window.addEventListener('load', () => {
+      log('=== Iniciando Diagnóstico ===', 'info');
+      log('Navegador: ' + navigator.userAgent.split(' ').pop(), 'info');
+    });
+  </script>
+</body>
+</html>
